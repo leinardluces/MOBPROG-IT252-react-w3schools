@@ -1,14 +1,17 @@
 import { createRoot } from 'react-dom/client'
 
-function Car() {
-  const myfunc = () => {
-    alert('Hello World');
-  };
+function Fruit() {
+  const x = 5;
+  let y = "Apple";
+  if (x < 10) {
+    y = "Banana";
+  }
+
   return (
-    <button onClick={myfunc}>Click me</button>
+    <h1>{y}</h1>
   );
 }
 
 createRoot(document.getElementById('root')).render(
-  <Car />
+  <Fruit />
 );
