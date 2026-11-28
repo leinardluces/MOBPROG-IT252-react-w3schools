@@ -1,3 +1,5 @@
+import { createRoot } from 'react-dom/client'
+
 function kwtohp(kw) {
   return kw * 1.36;
 }
@@ -10,3 +12,7 @@ function Car() {
     </>
   );
 }
+
+createRoot(document.getElementById('root')).render(
+  <Car />
+);
