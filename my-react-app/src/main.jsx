@@ -1,7 +1,15 @@
 import { createRoot } from 'react-dom/client'
 
-const myElement = <h1>I Love JSX!</h1>;
+function Car() {
+  return (
+    <>
+      <h1>My car</h1>
+      <p>It has {218 * 1.36} horsepower</p>
+    </>
+  );
+}
 
 createRoot(document.getElementById('root')).render(
-  myElement
+  <Car />
 );
+
