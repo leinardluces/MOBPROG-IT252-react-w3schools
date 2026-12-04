@@ -7,7 +7,7 @@ class LegacyBadge extends Component {
     this.state = {
       campus: 'Asia Pacific College',
       course: 'BSIT-252',
-      year: 'Your year level here',
+      year: '1st Year',
     };
   }
 
