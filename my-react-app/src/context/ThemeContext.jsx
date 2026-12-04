@@ -1,19 +1,22 @@
-import { createContext, useContext, useState } from 'react';
+import React, { createContext, useReducer } from 'react';
 
-const ThemeContext = createContext();
+export const ThemeContext = createContext();
 
-export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('light');
-  const toggleTheme = () =>
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+const themeReducer = (state, action) => {
+  switch (action.type) {
+    case 'TOGGLE_THEME':
+      return { darkMode: !state.darkMode };
+    default:
+      return state;
+  }
+};
+
+export const ThemeProvider = ({ children }) => { // React Props Children
+  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ state, dispatch }}>
       {children}
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme() {
-  return useContext(ThemeContext);
-}
+};

@@ -1,33 +1,31 @@
-import { useState } from 'react';
-import { useTheme } from './ThemeContext';
-import Modal from './Modal';
+import React from 'react';
 
-function ProjectCard({ title, description, details }) {
-  const { theme } = useTheme();
-  const [open, setOpen] = useState(false);
+const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => {
+  // CSS-in-JS Object
+  const cardStyle = {
+    border: '1px solid #ddd',
+    borderRadius: '8px',
+    padding: '1.2rem',
+    backgroundColor: isCompleted ? '#ffffff' : '#fff8e7', // Ternary Operator
+    boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
+  };
 
-  const isDark = theme === 'dark';
+  // JSX If Statement (handled via variable before return)
+  let statusBadge;
+  if (isCompleted) {
+    statusBadge = <span style={{ color: 'green', fontWeight: 'bold' }}>✓ Completed</span>;
+  } else {
+    statusBadge = <span style={{ color: 'orange', fontWeight: 'bold' }}>⏳ Ongoing APC Project</span>;
+  }
 
   return (
-    <div
-      style={{
-        border: '1px solid gray',
-        borderRadius: '8px',
-        padding: '1rem',
-        margin: '1rem',
-        background: isDark ? '#222' : '#fff',
-        color: isDark ? '#fff' : '#000',
-      }}
-    >
+    <div style={cardStyle} onClick={onSelect}>
       <h3>{title}</h3>
-      <p>{description}</p>
-      <button onClick={() => setOpen(true)}>View details</button>
-
-      <Modal isOpen={open} onClose={() => setOpen(false)} title={title}>
-        <p>{details}</p>
-      </Modal>
+      <p>Course: {course}</p>
+      <p>Tech Stack: {techStack}</p>
+      {statusBadge}
     </div>
   );
-}
+};
 
 export default ProjectCard;

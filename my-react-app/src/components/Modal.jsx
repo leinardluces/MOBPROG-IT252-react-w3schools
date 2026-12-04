@@ -1,25 +1,23 @@
-function Modal({ isOpen, onClose, title, children }) {
-  if (!isOpen) return null;
+import React from 'react';
+import ReactDOM from 'react-dom';
 
-  return (
-    <div
-      onClick={onClose}
-      style={{
-        position: 'fixed', inset: 0,
-        background: 'rgba(0,0,0,0.5)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-      }}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        style={{ background: 'white', color: 'black', padding: '1.5rem', borderRadius: '8px', minWidth: '280px' }}
-      >
-        <h2>{title}</h2>
-        {children}
-        <button onClick={onClose}>Close</button>
+const Modal = ({ isOpen, onClose, projectTitle }) => {
+  if (!isOpen) return null; // Conditional Rendering
+
+  return ReactDOM.createPortal(
+    <div style={{
+      position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+      backgroundColor: 'rgba(0,0,0,0.7)', display: 'flex',
+      justifyContent: 'center', alignItems: 'center', zIndex: 1000
+    }}>
+      <div style={{ background: 'white', padding: '2rem', borderRadius: '8px', maxWidth: '400px' }}>
+        <h2>{projectTitle}</h2>
+        <p>Built during my 2nd Year at Asia Pacific College. Ready for live demo!</p>
+        <button onClick={onClose} style={{ marginTop: '1rem' }}>Close</button>
       </div>
-    </div>
+    </div>,
+    document.getElementById('modal-root')
   );
-}
+};
 
 export default Modal;
