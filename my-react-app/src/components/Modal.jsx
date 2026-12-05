@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import ReactDOM from 'react-dom';
 
+// Portal modal: renders into #modal-root (falls back to <body>), outside the app tree.
 const Modal = ({
   isOpen,
   onClose,
@@ -9,7 +10,7 @@ const Modal = ({
   description,
   tech,
 }) => {
-
+  // Close with the Escape key while the modal is open.
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKeyDown = (event) => {
@@ -19,10 +20,23 @@ const Modal = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen) return null; // Conditional rendering
 
   return ReactDOM.createPortal(
-    <div className="modal-backdrop" onClick={onClose}>
+    <div
+      className="modal-backdrop"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 1000,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '18px',
+        background: 'rgba(14, 18, 54, 0.75)',
+      }}
+      onClick={onClose}
+    >
       <div
         className="modal-box"
         role="dialog"
@@ -46,7 +60,7 @@ const Modal = ({
         </button>
       </div>
     </div>,
-    document.getElementById('modal-root')
+    document.getElementById('modal-root') || document.body
   );
 };
 
