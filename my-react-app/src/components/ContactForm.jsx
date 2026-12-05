@@ -3,12 +3,11 @@ import { useRef, useState } from 'react';
 const INITIAL = {
   name: '',
   email: '',
-  topic: 'general',
-  reply: 'email',
   subscribe: false,
 };
 
 function ContactForm() {
+
   const [form, setForm] = useState(INITIAL);
   const [error, setError] = useState('');
   const [submittedName, setSubmittedName] = useState('');
@@ -71,39 +70,6 @@ function ContactForm() {
           onChange={handleChange}
         />
       </div>
-
-      <div className="form-field">
-        <label htmlFor="topic">Topic</label>
-        <select id="topic" name="topic" value={form.topic} onChange={handleChange}>
-          <option value="general">General question</option>
-          <option value="project">Project inquiry</option>
-          <option value="collab">Collaboration</option>
-        </select>
-      </div>
-
-      <fieldset className="form-field">
-        <legend>Reply by</legend>
-        <label className="inline">
-          <input
-            type="radio"
-            name="reply"
-            value="email"
-            checked={form.reply === 'email'}
-            onChange={handleChange}
-          />
-          Email
-        </label>
-        <label className="inline">
-          <input
-            type="radio"
-            name="reply"
-            value="phone"
-            checked={form.reply === 'phone'}
-            onChange={handleChange}
-          />
-          Phone
-        </label>
-      </fieldset>
 
       <div className="form-field">
         <label htmlFor="message">Message</label>

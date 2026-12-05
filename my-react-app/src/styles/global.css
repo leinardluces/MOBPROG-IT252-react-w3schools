@@ -1,25 +1,34 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
 
-/* ---------- Reset ---------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  min-height: 100%;
+}
+
+body {
   display: block;
+  place-items: initial;
+  min-width: 0;
 }
 
 #root {
+  width: 100%;
   max-width: none;
+  min-height: 100vh;
   margin: 0;
   padding: 0;
+  border: 0;
+  display: block;
   text-align: left;
 }
 
-/* ---------- Theme tokens (Dark/Light button toggles .dark) ---------- */
 .app {
   --navy: #0e1236;
   --gold: #e8bd36;
@@ -28,13 +37,21 @@ body {
   --yellow: #e2d78a;
   --page-bg: #ffffff;
   --text: #000000;
+  --heading: #000000;
   --card-bg: #fcf8e6;
   --card-title: #0e1236;
-  --grid-line: rgba(232, 189, 54, 0.22);
+  --grid-line: rgba(232, 189, 54, 0.16);
   --muted: #5f5a48;
 
   min-height: 100vh;
-  background: var(--page-bg);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
   color: var(--text);
   font-family: 'Inter', system-ui, sans-serif;
   text-align: left;
@@ -43,14 +60,17 @@ body {
 .app.dark {
   --page-bg: #14173a;
   --text: #f4f1e4;
+  --heading: #ffffff;
   --card-bg: #1e2250;
   --card-title: #f3d36b;
   --grid-line: rgba(232, 189, 54, 0.12);
   --muted: #b9b6a4;
 }
 
-/* ---------- Page shell ---------- */
 .page-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   transition: opacity 0.15s ease;
 }
 
@@ -64,6 +84,8 @@ body {
 }
 
 .page {
+  flex: 1;
+  width: 100%;
   max-width: 900px;
   margin: 0 auto;
   padding: 24px 18px 48px;
@@ -73,6 +95,7 @@ body {
   margin: 0 0 12px;
   font-size: 1.5rem;
   font-weight: 700;
+  color: var(--heading);
 }
 
 .page-heading.small {
@@ -80,7 +103,6 @@ body {
   margin-top: 20px;
 }
 
-/* ---------- Cards ---------- */
 .card {
   background: var(--card-bg);
   border: 1px solid var(--gold);
@@ -99,7 +121,6 @@ body {
   text-underline-offset: 4px;
 }
 
-/* ---------- Buttons ---------- */
 .btn {
   display: block;
   width: 100%;
@@ -128,7 +149,6 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------- Home ---------- */
 .home-grid {
   display: grid;
   grid-template-columns: 2.4fr 1fr;
@@ -164,7 +184,6 @@ body {
   gap: 18px;
 }
 
-/* ---------- Projects ---------- */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -210,17 +229,11 @@ body {
   text-transform: uppercase;
 }
 
-/* ---------- Contact ---------- */
 .contact-page {
   max-width: none;
-  min-height: calc(100vh - 63px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
 }
 
 .contact-stack {
@@ -260,7 +273,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* ---------- Contact form ---------- */
 .contact-form {
   text-align: left;
 }
@@ -343,7 +355,4 @@ body {
     min-height: 0;
   }
 
-  .contact-page {
-    min-height: calc(100vh - 120px);
-  }
 }
