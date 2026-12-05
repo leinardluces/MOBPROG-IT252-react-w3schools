@@ -1,11 +1,30 @@
-$apc-blue: #003366;
-$apc-gold: #f2a900;
-$mobile-breakpoint: 768px;
+$navy: #0e1236;
+$gold: #e8bd36;
+$blue: #93bce6;
+$green: #9dc48b;
+$yellow: #e2d78a;
 
-// APC Banner Styling
-.apc-banner {
-  background-color: $apc-blue;
-  color: $apc-gold;
-  padding: 1rem;
-  text-align: center;
-}
+$font-display: 'Bebas Neue', Impact, sans-serif;
+$font-body: 'Inter', system-ui, sans-serif;
+
+$mobile-breakpoint: 768px;
+$navbar-height: 63px;
+$radius: 6px;
+
+$light-theme: (
+  'page-bg': #ffffff,
+  'text': #000000,
+  'card-bg': #fcf8e6,
+  'card-title': $navy,
+  'grid-line': rgba($gold, 0.22),
+  'muted': #5f5a48,
+);
+
+$dark-theme: (
+  'page-bg': #14173a,
+  'text': #f4f1e4,
+  'card-bg': #1e2250,
+  'card-title': #f3d36b,
+  'grid-line': rgba($gold, 0.12),
+  'muted': #b9b6a4,
+);

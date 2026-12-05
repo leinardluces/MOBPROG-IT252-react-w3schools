@@ -1,1 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
 
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: block;
+}
+
+#root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* ---------- Theme tokens (Dark/Light button toggles .dark) ---------- */
+.app {
+  --navy: #0e1236;
+  --gold: #e8bd36;
+  --blue: #93bce6;
+  --green: #9dc48b;
+  --yellow: #e2d78a;
+  --page-bg: #ffffff;
+  --text: #000000;
+  --card-bg: #fcf8e6;
+  --card-title: #0e1236;
+  --grid-line: rgba(232, 189, 54, 0.22);
+  --muted: #5f5a48;
+
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  text-align: left;
+}
+
+.app.dark {
+  --page-bg: #14173a;
+  --text: #f4f1e4;
+  --card-bg: #1e2250;
+  --card-title: #f3d36b;
+  --grid-line: rgba(232, 189, 54, 0.12);
+  --muted: #b9b6a4;
+}
+
+/* ---------- Page shell ---------- */
+.page-wrap {
+  transition: opacity 0.15s ease;
+}
+
+.page-wrap.pending {
+  opacity: 0.6;
+}
+
+.loading {
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+
+.page-heading {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.page-heading.small {
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.card-title {
+  margin: 0 0 18px;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: var(--card-title);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  border-radius: 6px;
+  color: #000000;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.3px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-blue { background: var(--blue); }
+.btn-green { background: var(--green); }
+.btn-yellow { background: var(--yellow); border-color: var(--gold); cursor: not-allowed; }
+
+.btn:not(:disabled):hover {
+  filter: brightness(0.95);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Home ---------- */
+.home-grid {
+  display: grid;
+  grid-template-columns: 2.4fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.about-text {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  text-align: justify;
+}
+
+.skills-card {
+  padding: 16px 18px;
+}
+
+.skills-card .card-title {
+  margin-bottom: 10px;
+}
+
+.skills-card ul {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.explore-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* ---------- Projects ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+.project-title {
+  text-align: center;
+  font-size: 1.7rem;
+  margin-bottom: 12px;
+  min-height: 3.6rem; /* two lines, so every image starts at the same height */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.project-media {
+  flex: 1;
+  min-height: 150px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: stretch;
+}
+
+.project-media img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+}
+
+.project-tech {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+/* ---------- Contact ---------- */
+.contact-page {
+  max-width: none;
+  min-height: calc(100vh - 63px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.contact-stack {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-card {
+  text-align: center;
+}
+
+.contact-list {
+  margin: 0;
+}
+
+.contact-item {
+  margin-bottom: 14px;
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
+}
+
+.contact-item dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.contact-item dd {
+  margin: 2px 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Contact form ---------- */
+.contact-form {
+  text-align: left;
+}
+
+.contact-form .card-title {
+  text-align: center;
+}
+
+.form-field {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label,
+.form-field legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0;
+}
+
+.form-field input[type='text'],
+.form-field input[type='email'],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: var(--page-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 16px;
+  font-weight: 400;
+}
+
+.form-error {
+  margin: 12px 0 0;
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.form-success {
+  margin: 12px 0 0;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.app.dark .form-error { color: #ff8a7a; }
+.app.dark .form-success { color: #8fd694; }
+
+.form-submit {
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .home-grid,
+  .project-grid,
+  .explore-row {
+    grid-template-columns: 1fr;
+  }
+
+  .project-title {
+    min-height: 0;
+  }
+
+  .contact-page {
+    min-height: calc(100vh - 120px);
+  }
+}
