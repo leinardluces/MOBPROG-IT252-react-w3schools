@@ -3,11 +3,9 @@ import { useRef, useState } from 'react';
 const INITIAL = {
   name: '',
   email: '',
-  subscribe: false,
 };
 
 function ContactForm() {
-
   const [form, setForm] = useState(INITIAL);
   const [error, setError] = useState('');
   const [submittedName, setSubmittedName] = useState('');
@@ -16,12 +14,13 @@ function ContactForm() {
   const messageRef = useRef(null);
 
   const handleChange = (event) => {
-    const { name, value, type, checked } = event.target;
-    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    setSubmittedName('');
 
     if (!form.name.trim() || !form.email.trim()) {
       setError('Please enter your name and email.');
@@ -30,6 +29,7 @@ function ContactForm() {
     }
 
     const message = messageRef.current.value.trim();
+
     if (!message) {
       setError('Please write a message.');
       messageRef.current.focus();
@@ -37,6 +37,7 @@ function ContactForm() {
     }
 
     console.log('Contact form submitted:', { ...form, message });
+
     setSubmittedName(form.name);
     setError('');
     setForm(INITIAL);
@@ -73,23 +74,20 @@ function ContactForm() {
 
       <div className="form-field">
         <label htmlFor="message">Message</label>
-        <textarea id="message" name="message" rows="4" ref={messageRef} defaultValue="" />
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          ref={messageRef}
+          defaultValue=""
+        />
       </div>
 
-      <label className="inline">
-        <input
-          type="checkbox"
-          name="subscribe"
-          checked={form.subscribe}
-          onChange={handleChange}
-        />
-        Notify me about new projects
-      </label>
-
       {error && <p className="form-error" role="alert">{error}</p>}
+
       {submittedName && (
         <p className="form-success" role="status">
-          Thanks, {submittedName}! Your message was submitted (demo form, nothing is sent).
+          Thanks, {submittedName}! Your message was submitted.
         </p>
       )}
 
