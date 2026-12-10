@@ -5,7 +5,8 @@ const media = import.meta.env.BASE_URL + 'portfolio/';
 const photos = [
   { file: 'carousel-1.jpg', caption: 'A family birthday celebration', focus: 'center 45%' },
   { file: 'carousel-2.jpg', caption: 'With classmates at Asia Pacific College' },
-  { file: 'carousel-3.jpg', caption: 'An evening out with friends' },
+  { file: 'photo-04.jpg', caption: 'With classmates at Asia Pacific College 2' },
+  { file: 'batangas-padre-pio.jpg', caption: 'Padre Pio Shrine, Batangas' },
 ];
 
 function Photo({ photo, position, onOpen }) {
