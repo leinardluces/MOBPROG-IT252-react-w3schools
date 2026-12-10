@@ -1,101 +1,59 @@
-import { useRef, useState } from 'react';
+import { forwardRef, useRef, useState } from 'react';
 
-const INITIAL = {
-  name: '',
-  email: '',
-};
+const NameInput = forwardRef(function NameInput({ value, onChange }, ref) {
+  return <input id="guest-name" name="name" ref={ref} value={value} onChange={onChange} required maxLength={80} />;
+});
 
-function ContactForm() {
-  const [form, setForm] = useState(INITIAL);
-  const [error, setError] = useState('');
-  const [submittedName, setSubmittedName] = useState('');
+const empty = { name: '', message: '', topic: '', visit: 'first' };
 
+export default function ContactForm() {
+  const [fields, setFields] = useState(empty);
+  const [submitted, setSubmitted] = useState(false);
   const nameRef = useRef(null);
-  const messageRef = useRef(null);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
+  function update({ target }) {
+    const { name, value } = target;
+    setFields(previous => ({ ...previous, [name]: value }));
+    setSubmitted(false);
+  }
 
-  const handleSubmit = (event) => {
+  function submit(event) {
     event.preventDefault();
-    setSubmittedName('');
-
-    if (!form.name.trim() || !form.email.trim()) {
-      setError('Please enter your name and email.');
-      nameRef.current.focus();
-      return;
-    }
-
-    const message = messageRef.current.value.trim();
-
-    if (!message) {
-      setError('Please write a message.');
-      messageRef.current.focus();
-      return;
-    }
-
-    console.log('Contact form submitted:', { ...form, message });
-
-    setSubmittedName(form.name);
-    setError('');
-    setForm(INITIAL);
-    messageRef.current.value = '';
-    nameRef.current.focus();
-  };
+    window.alert('Thanks for trying the guestbook! Your response was not saved.');
+    setFields(empty);
+    setSubmitted(true);
+    nameRef.current?.focus();
+  }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} noValidate>
-      <h3 className="card-title">Send a Message</h3>
-
-      <div className="form-field">
-        <label htmlFor="name">Name</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          ref={nameRef}
-          value={form.name}
-          onChange={handleChange}
-        />
+    <form className="contact-form" onSubmit={submit}>
+      <div className="form-row">
+        <div className="field">
+          <label className="display" htmlFor="guest-name">Display name</label>
+          <NameInput ref={nameRef} value={fields.name} onChange={update} />
+        </div>
+        <div className="field">
+          <label className="display" htmlFor="topic">Topic</label>
+          <select id="topic" name="topic" value={fields.topic} onChange={update} required>
+            <option value="">Choose a topic</option>
+            <option value="profile">Profile</option>
+            <option value="projects">Projects</option>
+            <option value="gallery">Gallery</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
       </div>
-
-      <div className="form-field">
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-        />
+      <fieldset>
+        <legend className="display">Have you visited before?</legend>
+        <label><input type="radio" name="visit" value="first" checked={fields.visit === 'first'} onChange={update} /> First visit</label>
+        <label><input type="radio" name="visit" value="returning" checked={fields.visit === 'returning'} onChange={update} /> Returning visitor</label>
+      </fieldset>
+      <div className="field">
+        <label className="display" htmlFor="guest-message">Comment</label>
+        <textarea id="guest-message" name="message" value={fields.message} onChange={update} required maxLength={600} />
       </div>
-
-      <div className="form-field">
-        <label htmlFor="message">Message</label>
-        <textarea
-          id="message"
-          name="message"
-          rows="4"
-          ref={messageRef}
-          defaultValue=""
-        />
-      </div>
-
-      {error && <p className="form-error" role="alert">{error}</p>}
-
-      {submittedName && (
-        <p className="form-success" role="status">
-          Thanks, {submittedName}! Your message was submitted.
-        </p>
-      )}
-
-      <button type="submit" className="btn btn-green form-submit">
-        Send
-      </button>
+      <button type="submit" className="btn display">Submit comment</button>
+      <div role="status">{submitted && 'Thanks for your comment.'}</div>
     </form>
   );
 }
-
-export default ContactForm;

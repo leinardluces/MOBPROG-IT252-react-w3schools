@@ -6,7 +6,7 @@ function withLogger(WrappedComponent, name) {
 
   function WithLogger(props) {
     useEffect(() => {
-      console.log(`[withLogger] ${displayName} mounted`, props);
+      console.log(`[withLogger] ${displayName} mounted`);
       return () => console.log(`[withLogger] ${displayName} unmounted`);
     }, []);
 

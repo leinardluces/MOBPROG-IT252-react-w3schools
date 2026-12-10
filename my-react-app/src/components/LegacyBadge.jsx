@@ -1,46 +1,8 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 
-// ES6 class component
-class LegacyBadge extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      campus: 'Asia Pacific College',
-      course: 'BSIT-252',
-      year: '2nd Year',
-    };
-  }
-
+export default class LegacyBadge extends Component {
   render() {
-    const { label = 'Student Badge' } = this.props;
-    const { course, year, campus } = this.state;
-
-    return (
-      <span className="legacy-badge" title="Official Student Status">
-        {label} • {course} / {year} • {campus}
-      </span>
-    );
+    const { label } = this.props;
+    return <span className="legacy-badge">{label}</span>;
   }
 }
-
-// Higher-Order Component (HOC)
-export const withFrame = (WrappedComponent) => {
-  return class extends Component {
-    render() {
-      return (
-        <div
-          style={{
-            border: '3px dashed #003366',
-            borderRadius: '8px',
-            padding: '8px',
-            display: 'inline-block',
-          }}
-        >
-          <WrappedComponent {...this.props} />
-        </div>
-      );
-    }
-  };
-};
-
-export default LegacyBadge;

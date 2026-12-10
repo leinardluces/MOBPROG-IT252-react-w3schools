@@ -1,22 +1,29 @@
-import React, { createContext, useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
+import { ThemeContext } from './theme';
 
-export const ThemeContext = createContext();
-
-const themeReducer = (state, action) => {
-  switch (action.type) {
-    case 'TOGGLE_THEME':
-      return { darkMode: !state.darkMode };
-    default:
-      return state;
+function initialTheme() {
+  try {
+    return localStorage.getItem('leinard-theme') === 'dark';
+  } catch {
+    return false;
   }
-};
+}
 
-export const ThemeProvider = ({ children }) => { // React Props Children
-  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
+function themeReducer(dark, action) {
+  return action.type === 'toggle' ? !dark : dark;
+}
 
-  return (
-    <ThemeContext.Provider value={{ state, dispatch }}>
-      {children}
-    </ThemeContext.Provider>
-  );
-};
+export function ThemeProvider({ children }) {
+  const [dark, dispatch] = useReducer(themeReducer, false, initialTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try {
+      localStorage.setItem('leinard-theme', dark ? 'dark' : 'light');
+    } catch {
+      // The theme still works in this session when storage is unavailable.
+    }
+  }, [dark]);
+
+  return <ThemeContext.Provider value={{ dark, dispatch }}>{children}</ThemeContext.Provider>;
+}

@@ -1,33 +1,22 @@
 import ContactForm from '../components/ContactForm';
 
-const CONTACT = [
-  { label: 'Mobile number', value: '09150562980' },
-  { label: 'Address', value: '171 - X 22ND ave. East Rembo, Taguig City' },
-  { label: 'Email', value: 'lbluces@student.apc.edu.ph' },
-];
-
-function Contact() {
+export default function Contact() {
   return (
-    <main className="page contact-page">
-      <div className="contact-stack">
-        <section className="card contact-card">
-          <h3 className="card-title">Contact Information</h3>
-          <dl className="contact-list">
-            {CONTACT.map((item) => (
-              <div className="contact-item" key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
+    <main id="main-content" className="contact container">
+      <h1 className="page-title display">Let’s connect</h1>
+      <div className="contact-grid">
+        <section className="contact-info card">
+          <h2 className="display">Get in touch</h2>
+          <dl>
+            <div><dt className="display">GitHub</dt><dd><a href="https://github.com/leinardluces">@leinardluces</a></dd></div>
+            <div><dt className="display">School</dt><dd>Asia Pacific College</dd></div>
           </dl>
         </section>
-
-        <section className="card contact-card">
+        <section className="contact-form-card card" aria-labelledby="guestbook-heading">
+          <h2 id="guestbook-heading" className="display">Guestbook</h2>
           <ContactForm />
         </section>
       </div>
     </main>
   );
 }
-
-export default Contact;

@@ -1,52 +1,44 @@
 import { useContext } from 'react';
-import { NavLink } from 'react-router-dom';
-import { ThemeContext } from '../context/ThemeContext';
+import { Link, NavLink } from 'react-router-dom';
+import { ThemeContext } from '../context/theme';
 import styles from './Header.module.css';
 
-const LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/contact', label: 'Contact me' },
-];
+const media = import.meta.env.BASE_URL + 'portfolio/';
+const links = [['/', 'Profile'], ['/projects', 'Projects'], ['/contact', 'Contact'], ['/resources', 'Resources']];
 
-function Header({ onNavigate }) {
-  const { state, dispatch } = useContext(ThemeContext);
+function Brand({ light = false }) {
+  return <Link to="/" aria-label="Leinard Luces profile"><img className={styles.logo} src={media + (light ? 'logo-2.png' : 'logo-1.png')} alt="" width="91" height="45" /></Link>;
+}
 
-  const handleClick = (event, to) => {
-    event.preventDefault();
-    onNavigate(to);
-  };
+export default function Header() {
+  const { dark, dispatch } = useContext(ThemeContext);
 
   return (
-    <header className={styles.navbar}>
-      <span className={styles.brand}>Leinard Luces</span>
-
-      <nav className={styles.links}>
-        {LINKS.map(({ to, label }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === '/'}
-            onClick={(event) => handleClick(event, to)}
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.active}` : styles.link
-            }
-          >
-            {label}
-          </NavLink>
-        ))}
-
-        <button
-          type="button"
-          className={styles.toggle}
-          onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-        >
-          <span className={styles.icon}>{state.darkMode ? '☀' : '☾'}</span>
-          {state.darkMode ? 'Light' : 'Dark'}
+    <header className="site-header">
+      <Brand />
+      <nav className="nav display" aria-label="Main navigation">
+        {links.map(([path, name]) => <NavLink key={path} to={path} end>{name}</NavLink>)}
+        <button type="button" className={styles.theme} aria-label="Dark mode" aria-pressed={dark}
+          onClick={() => dispatch({ type: 'toggle' })}>
+          <span aria-hidden="true">{dark ? '☾' : '☀'}</span>
         </button>
       </nav>
     </header>
   );
 }
 
-export default Header;
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-top">
+        <Brand light />
+        <div className="footer-links">
+          <a className="display" href="https://github.com/leinardluces">GitHub ↗</a>
+          <button type="button" className="back-to-top" onClick={() => window.scrollTo(0, 0)}>Back to top ↑</button>
+        </div>
+      </div>
+      <div className="footer-rule" aria-hidden="true" />
+      <p className="copyright">© 2026 Leinard Luces.</p>
+    </footer>
+  );
+}
