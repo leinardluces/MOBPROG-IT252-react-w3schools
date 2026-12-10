@@ -1,16 +1,12 @@
 const resourceGroups = [
-  { title: 'Design References', links: [
-    ['MOBPROG Personal Profile on Figma', 'Design reference for the portfolio pages.', 'https://www.figma.com/design/o28gAI0J74IViwdBW36Mw9/MOBPROG---Personal-Profile?node-id=0-1&t=BAJdzvHv4K7S8giU-1'],
-  ] },
   { title: 'Development References', links: [
     ['React', 'Components, hooks, lazy loading, and portals.', 'https://react.dev/'],
     ['React Router', 'Navigation across the four portfolio pages.', 'https://reactrouter.com/'],
     ['Vite', 'Development server and production build.', 'https://vite.dev/'],
     ['W3Schools React Tutorial', 'Class reference for JSX, ES6, and React fundamentals.', 'https://www.w3schools.com/react/'],
     ['MDN Web Docs', 'Reference for native dialogs and browser storage.', 'https://developer.mozilla.org/'],
-    ['W3C HTML checker', 'Conformance checker for HTML.', 'https://validator.w3.org/nu/'],
-    ['W3C CSS validator', 'Stylesheet validation.', 'https://jigsaw.w3.org/css-validator/'],
     ['ChatGPT', 'Assisted with React component implementation, responsive styling, and verification.', 'https://chatgpt.com/share/6b1a2cb4-0fd4-83ec-93cc-9ca15d224da4'],
+    ['MOBPROG Personal Profile on Figma', 'Design reference for the portfolio pages.', 'https://www.figma.com/design/o28gAI0J74IViwdBW36Mw9/MOBPROG---Personal-Profile?node-id=0-1&t=BAJdzvHv4K7S8giU-1'],
   ] },
   { title: 'Typography and Asset Credits', links: [
     ['Goldman', 'Body typeface used on the portfolio.', 'https://fonts.google.com/specimen/Goldman'],
