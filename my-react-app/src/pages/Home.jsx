@@ -15,7 +15,7 @@ export default function Home() {
           <p className="hero-intro">I’m <strong>Leinard Luces</strong>, a second-year IT student at Asia Pacific College. I enjoy designing and building simple, accessible websites.</p>
         </div>
         <div className="hero-photo">
-          <img src={media + 'profile-pic.jpg'} alt="Portrait of Leinard Luces" />
+          <img src={media + 'profile-portrait.jpg'} alt="Portrait of Leinard Luces" />
         </div>
       </section>
     <div className="stripes" aria-hidden="true"></div>
