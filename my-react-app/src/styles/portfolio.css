@@ -421,15 +421,27 @@ img { display: block; max-width: 100%; }
   padding-right: 47px;
 }
 
-.projects .page-title { margin-left: 12px; }
+.projects-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  margin: 0 0 34px 12px;
+}
+
+.projects-heading .page-title { margin: 0; }
+.project-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.project-filter select { min-height: 40px; }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 21px;
 }
 
 .project-card {
+  min-height: 528px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -480,6 +492,15 @@ img { display: block; max-width: 100%; }
   display: flex;
   margin: 24px 22px 26px;
   padding: 0;
+}
+
+@media (max-width: 1060px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .projects-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card { min-height: 0; }
 }
 
 /* ---------- Contact ---------- */
@@ -697,7 +718,6 @@ body { line-height: 1.55; }
 .slide:focus-visible { outline-offset: -4px; }
 .photo-caption { text-align: center; margin: .4rem 0; }
 .carousel-controls { margin-top: .5rem; }
-.projects-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .contact-info, .contact-form-card { min-height: 0; }
 .contact-form { height: auto; }
 .contact-form fieldset { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; min-width: 0; margin: 0; border: 1px solid var(--border); }

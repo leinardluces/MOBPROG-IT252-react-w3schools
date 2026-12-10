@@ -1,4 +1,4 @@
-import { useCallback, useState, useTransition } from 'react';
+import { useCallback, useMemo, useState, useTransition } from 'react';
 import filmReview from '../assets/film-review.jpg';
 import ProjectCard from '../components/ProjectCard';
 import Modal from '../components/Modal';
@@ -45,19 +45,36 @@ const PROJECTS = [
 
 export default function Projects() {
   const [selected, setSelected] = useState(null);
+  const [choice, setChoice] = useState('all');
+  const [filter, setFilter] = useState('all');
   const [pending, startTransition] = useTransition();
+  const visible = useMemo(() => PROJECTS.filter(
+    project => filter === 'all' || project.done === (filter === 'completed')
+  ), [filter]);
   const close = useCallback(() => setSelected(null), []);
 
-  function showDetails(project) {
-    startTransition(() => setSelected(project));
+  function choose({ target }) {
+    const { value } = target;
+    setChoice(value);
+    startTransition(() => setFilter(value));
   }
 
   return (
     <main id="main-content" className="projects container">
-      <h1 className="page-title display">Projects</h1>
+      <div className="projects-heading">
+        <h1 className="page-title display">Projects</h1>
+        <label className="project-filter">
+          Project status
+          <select value={choice} onChange={choose}>
+            <option value="all">All projects</option>
+            <option value="completed">Completed</option>
+            <option value="in-progress">In progress</option>
+          </select>
+        </label>
+      </div>
       <div className="projects-grid" aria-busy={pending}>
-        {PROJECTS.map(project => (
-          <ProjectCard key={project.title} project={project} onSelect={showDetails} />
+        {visible.map(project => (
+          <ProjectCard key={project.title} project={project} onSelect={setSelected} />
         ))}
       </div>
       {selected && (

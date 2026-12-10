@@ -1,10 +1,10 @@
 import { forwardRef, useRef, useState } from 'react';
 
-const NameInput = forwardRef(function NameInput({ value, onChange }, ref) {
-  return <input id="guest-name" name="name" ref={ref} value={value} onChange={onChange} required maxLength={80} />;
+const NameInput = forwardRef(function NameInput({ value, onChange, disabled }, ref) {
+  return <input id="guest-name" name="name" ref={ref} value={value} onChange={onChange} disabled={disabled} required={!disabled} maxLength={80} />;
 });
 
-const empty = { name: '', message: '', topic: '', visit: 'first' };
+const empty = { name: '', message: '', topic: '', visit: 'first', anonymous: false };
 
 export default function ContactForm() {
   const [fields, setFields] = useState(empty);
@@ -12,14 +12,15 @@ export default function ContactForm() {
   const nameRef = useRef(null);
 
   function update({ target }) {
-    const { name, value } = target;
-    setFields(previous => ({ ...previous, [name]: value }));
+    const { name, value, checked, type } = target;
+    setFields(previous => ({ ...previous, [name]: type === 'checkbox' ? checked : value }));
     setSubmitted(false);
   }
 
   function submit(event) {
     event.preventDefault();
-    window.alert('Thanks for trying the guestbook! Your response was not saved.');
+    const name = fields.anonymous ? '' : fields.name.trim();
+    window.alert((name ? 'Thanks, ' + name + '!' : 'Thanks for your comment!') + ' Your response was not saved.');
     setFields(empty);
     setSubmitted(true);
     nameRef.current?.focus();
@@ -30,7 +31,7 @@ export default function ContactForm() {
       <div className="form-row">
         <div className="field">
           <label className="display" htmlFor="guest-name">Display name</label>
-          <NameInput ref={nameRef} value={fields.name} onChange={update} />
+          <NameInput ref={nameRef} value={fields.anonymous ? '' : fields.name} onChange={update} disabled={fields.anonymous} />
         </div>
         <div className="field">
           <label className="display" htmlFor="topic">Topic</label>
@@ -43,6 +44,7 @@ export default function ContactForm() {
           </select>
         </div>
       </div>
+      <label><input type="checkbox" name="anonymous" checked={fields.anonymous} onChange={update} /> Comment anonymously</label>
       <fieldset>
         <legend className="display">Have you visited before?</legend>
         <label><input type="radio" name="visit" value="first" checked={fields.visit === 'first'} onChange={update} /> First visit</label>

@@ -1,11 +1,15 @@
 export default function ProjectCard({ project, onSelect }) {
   const { title, summary, image } = project;
+  let screenshot = null;
+  if (image) {
+    screenshot = <img src={image} alt={title + ' screenshot'} />;
+  }
 
   return (
     <article className="project-card card hoverable">
       <h2 className="display">{title}</h2>
       <div className="project-shot">
-        {image && <img src={image} alt={title + ' screenshot'} />}
+        {screenshot}
       </div>
       <div className="project-band" aria-hidden="true" />
       <p>{summary}</p>
