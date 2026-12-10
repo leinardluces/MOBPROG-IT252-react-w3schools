@@ -39,8 +39,8 @@ export default function Home() {
             <ul>
             <li>Figma</li>
             <li>Visual Studio Code</li>
-            <li>React</li>
-            <li>UI/UX Design</li>
+            <li>GitHub</li>
+            <li>GitHub Codespaces</li>
             <li>Power Automate</li>
             </ul>
           </div>
