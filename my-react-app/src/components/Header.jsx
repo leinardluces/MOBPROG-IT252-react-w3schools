@@ -33,8 +33,20 @@ export function Footer() {
       <div className="footer-top">
         <Brand light />
         <div className="footer-links">
-          <a className="display" href="https://github.com/leinardluces">GitHub ↗</a>
-          <button type="button" className="back-to-top" onClick={() => window.scrollTo(0, 0)}>Back to top ↑</button>
+          <nav className="footer-socials display" aria-label="Social links">
+            <a href="https://github.com/leinardluces">
+              <img src={media + 'github-logo.png'} alt="" width="15" height="15" />
+              GitHub
+            </a>
+            <span aria-hidden="true">/</span>
+            <a href="https://www.linkedin.com/in/leinard-luces-590680378/">
+              <img src={media + 'linkedin-logo.png'} alt="" width="15" height="15" />
+              LinkedIn
+            </a>
+          </nav>
+          <button type="button" className="back-to-top" onClick={() => window.scrollTo(0, 0)}>
+            Back To Top <span aria-hidden="true">↑</span>
+          </button>
         </div>
       </div>
       <div className="footer-rule" aria-hidden="true" />

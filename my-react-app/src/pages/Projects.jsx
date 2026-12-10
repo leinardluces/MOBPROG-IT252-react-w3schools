@@ -5,9 +5,14 @@ import Modal from '../components/Modal';
 import LegacyBadge from '../components/LegacyBadge';
 
 
+const screenshots = import.meta.glob(
+  ['../assets/matrix.png', '../assets/taguig-scholarship.png'],
+  { eager: true, import: 'default', query: '?url' }
+);
+
 const PROJECTS = [
   {
-    title: 'The Matrix', course: 'DASTRUCT',
+    title: 'The Matrix', course: 'DASTRUCT', image: screenshots['../assets/matrix.png'],
     done: true,
     summary:
       'The Matrix Is A Hospital Queue Management System Developed For DASTRUCT Using Python And Streamlit',
@@ -27,7 +32,7 @@ const PROJECTS = [
     tech: 'HTML, CSS',
   },
   {
-    title: 'Taguig Scholarship Portal', course: 'USERDES',
+    title: 'Taguig Scholarship Portal', course: 'USERDES', image: screenshots['../assets/taguig-scholarship.png'],
     done: false,
     summary:
       'An Interactive Taguig Scholarship Portal Developed By Transforming Our USERDES Design Into A Functional Website.',

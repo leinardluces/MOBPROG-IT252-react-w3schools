@@ -3,6 +3,7 @@ import Modal from './Modal';
 
 const media = import.meta.env.BASE_URL + 'portfolio/';
 const photos = [
+  { file: 'profile-pic.jpg', caption: 'Profile picture' },
   { file: 'carousel-1.jpg', caption: 'A family birthday celebration' },
   { file: 'carousel-2.jpg', caption: 'With classmates at Asia Pacific College' },
   { file: 'carousel-3.jpg', caption: 'An evening out with friends' },
@@ -38,7 +39,7 @@ export default function Gallery() {
       <h2 id="gallery-heading" className="section-title display">Gallery</h2>
       <div className="carousel-track">
         {photos.map((photo, index) => (
-          <Photo key={photo.file} photo={photo} position={['active', 'next', 'prev'][(index - active + photos.length) % photos.length]}
+          <Photo key={photo.file} photo={photo} position={['active', 'next', 'hidden', 'prev'][(index - active + photos.length) % photos.length]}
             onOpen={() => { setActive(index); setPreview(photo); }} />
         ))}
       </div>
