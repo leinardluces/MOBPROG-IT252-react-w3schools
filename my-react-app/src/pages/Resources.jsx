@@ -24,8 +24,8 @@ export default function Resources() {
     <main id="main-content" className="resources container">
       <h1 className="page-title display">Resources</h1>
       <div className="resource-groups">
-        {resourceGroups.map(({ title, links }, index) => (
-          <details className="resource-group card" key={title} open={index === 0}>
+        {resourceGroups.map(({ title, links }) => (
+          <details className="resource-group card" key={title}>
             <summary><h2 className="display">{title}</h2></summary>
             <ul className="resources-list">
               {links.map(([name, description, url]) => (
